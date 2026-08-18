@@ -1,6 +1,4 @@
-/*
- *  Author: J. Bajic
- */
+
 
 #ifndef MINIM4FORSTM32_H_
 #define MINIM4FORSTM32_H_
@@ -9,70 +7,70 @@
 
 #define BOARD_NAME "MINI_M4_FOR_STM32"
 
-//---------------------------------------------------------------------------------------------------------
-//CPU & PERIFERIAL BUS FREQUENCY
-//---------------------------------------------------------------------------------------------------------
-
-#define SYS_FREQ 168000000L 	// 168MHz - as set in Cube
-#define PCLK     (SYS_FREQ/4) 	// 42MHz - as set in Cube (PCLK1-APB1)
 
 
-//---------------------------------------------------------------------------------------------------------
-//PORT CONFIG MACROS
-//---------------------------------------------------------------------------------------------------------
-#define _IN 	0 	// input
-#define _OUT 	1	// output
-#define _AF 	2	// alternate
-#define _AN 	3	// analog
 
-#define _PP 	0	// push-pull
-#define _OD 	1	// open drain
 
-#define _LO 	0	// low speed
-#define _ME 	1	// medium speed
-#define _HI 	2	// high speed
-#define _VH 	3	// very high speed
+#define SYS_FREQ 168000000L 	
+#define PCLK     (SYS_FREQ/4) 	
 
-#define _NO 	0	//none
-#define _PU 	1	// pull up
-#define _PD 	2	// pull down
-#define _RS 	3	// reserved
+
+
+
+
+#define _IN 	0 	
+#define _OUT 	1	
+#define _AF 	2	
+#define _AN 	3	
+
+#define _PP 	0	
+#define _OD 	1	
+
+#define _LO 	0	
+#define _ME 	1	
+#define _HI 	2	
+#define _VH 	3	
+
+#define _NO 	0	
+#define _PU 	1	
+#define _PD 	2	
+#define _RS 	3	
 
 #define SET_AS(PORT,PIN,MODE,TYPE,SPEED,PULL) {\
-	/* MODE - reset, set */\
+	\
 	PORT->MODER&=~(3<<(PIN<<1));\
 	PORT->MODER|=(MODE<<(PIN<<1));\
-	/* TYPE - reset, set */\
+	\
 	PORT->OTYPER&=~(1<<(PIN));\
 	PORT->OTYPER|=(TYPE<<(PIN));\
-	/* SPEED - reset, set */\
+	\
 	PORT->OSPEEDR&=~(3<<(PIN<<1));\
 	PORT->OSPEEDR|=(SPEED<<(PIN<<1));\
-	/* PULL - reset, set */\
+	\
 	PORT->PUPDR&=~(3<<(PIN<<1));\
 	PORT->PUPDR|=(PULL<<(PIN<<1));\
 	}
 
 #define SET_AF(PORT,PIN,AF) {\
-	/* AFR - reset, set */\
+	\
 	PORT->AFR[PIN>>3]&=~(0xF<<((PIN%8)<<2));\
 	PORT->AFR[PIN>>3]|=(AF<<((PIN%8)<<2));\
 	}
 
-//---------------------------------------------------------------------------------------------------------
-// BOARD BUILTIN LEDS
-//---------------------------------------------------------------------------------------------------------
+
+
+
 
 #define DATA_LED_PORT   GPIOC
 #define DATA_LED_PIN	13
 #define STAT_LED_PORT   GPIOC
 #define STAT_LED_PIN	12
 
-//---------------------------------------------------------------------------------------------------------
-// DISPLAY PORT - CONFIGURE PINS
-//---------------------------------------------------------------------------------------------------------
 
-//color bits 1 - subpanel 1
+
+
+
+
 #define R1_PORT      	GPIOA
 #define R1_PIN			14
 #define G1_PORT      	GPIOA
@@ -80,7 +78,7 @@
 #define B1_PORT      	GPIOA
 #define B1_PIN			13
 
-//color bits 2 - subpanel 2
+
 #define R2_PORT      	GPIOC
 #define R2_PIN			4
 #define G2_PORT      	GPIOA
@@ -88,7 +86,7 @@
 #define B2_PORT      	GPIOC
 #define B2_PIN			5
 
-//color bits 3 - subpanel 3
+
 #define R3_PORT      	GPIOB
 #define R3_PIN			10
 #define G3_PORT      	GPIOB
@@ -96,7 +94,7 @@
 #define B3_PORT      	GPIOB
 #define B3_PIN			11
 
-//color bits 4 - subpanel 4
+
 #define R4_PORT      	GPIOC
 #define R4_PIN			11
 #define G4_PORT      	GPIOA
@@ -104,7 +102,7 @@
 #define B4_PORT      	GPIOC
 #define B4_PIN			10
 
-//selection bits
+
 #define A_PORT      	GPIOB
 #define A_PIN			9
 #define B_PORT      	GPIOA
@@ -114,7 +112,7 @@
 #define D_PORT      	GPIOC
 #define D_PIN			7
 
-//control bits
+
 #define CLK_PORT      	GPIOC
 #define CLK_PIN			9
 #define LAT_PORT      	GPIOB
@@ -122,9 +120,9 @@
 #define OE_PORT      	GPIOB
 #define OE_PIN			4
 
-//---------------------------------------------------------------------------------------------------------
-//PIN WRITE MACRO FUNCTIONS
-//---------------------------------------------------------------------------------------------------------
+
+
+
 #define DATA_LED(bit)	DATA_LED_PORT->BSRR=(uint32_t)((((~bit) & 0x01)<<DATA_LED_PIN)<<16)|(((bit) & 0x01)<<DATA_LED_PIN)
 #define STAT_LED(bit)	STAT_LED_PORT->BSRR=(uint32_t)((((~bit) & 0x01)<<STAT_LED_PIN)<<16)|(((bit) & 0x01)<<STAT_LED_PIN)
 
@@ -156,15 +154,15 @@
 #define OE_LOW			OE_PORT->BSRR=(uint32_t)((1<<OE_PIN)<<16)
 #define OE_HIGH			{OE_PORT->BSRR=(1<<OE_PIN); NOP();}
 
-//---------------------------------------------------------------------------------------------------------
-// INITIALIZE DISPLAY PORT
-//---------------------------------------------------------------------------------------------------------
+
+
+
 #define enablePORTclocks(){\
-	/* enable GPIOA */\
+	\
 	RCC->AHB1ENR|=RCC_AHB1ENR_GPIOAEN;\
-	/* enable GPIOB */\
+	\
 	RCC->AHB1ENR|=RCC_AHB1ENR_GPIOBEN;\
-	/* enable GPIOC */\
+	\
 	RCC->AHB1ENR|=RCC_AHB1ENR_GPIOCEN;\
 }
 
@@ -198,9 +196,9 @@
 
 
 
-//---------------------------------------------------------------------------------------------------------
-//SD CARD SPI PORT
-//---------------------------------------------------------------------------------------------------------
+
+
+
 #define CONFIG_SPI_EXTERNALY 		0
 
 #if (!CONFIG_SPI_EXTERNALY)
@@ -210,9 +208,9 @@
 	#define SD_SCK_PIN				13
 
 	#define enableSPIclocks(){\
-		/* enable GPIOB */\
+		\
 		RCC->AHB1ENR|=RCC_AHB1ENR_GPIOBEN;\
-		/* enable SPI */\
+		\
 		RCC->APB1ENR|=RCC_APB1RSTR_SPI2RST;\
 	}
 
@@ -230,15 +228,14 @@
 #define SD_SPI_GO_FAST(SPI,div)	{SPI->CR1&=~SPI_CR1_BR; SPI->CR1|=(div<<SPI_CR1_BR_Pos);}
 #define SD_CS_IO 	 			SET_AS(SD_CS_PORT,SD_CS_PIN,_OUT,_PP,_VH,_NO)
 
-// div=0 - PCLK/2
-// div=1 - PCLK/4
-// div=2 - PCLK/8
-// div=3 - PCLK/16
-// div=4 - PCLK/32
-// div=5 - PCLK/64
-// div=6 - PCLK/128
-// div=7 - PCLK/256
 
-//---------------------------------------------------------------------------------------------------------
 
-#endif /* MINIM4FORSTM32_H_ */
+
+
+
+
+
+
+
+
+#endif 

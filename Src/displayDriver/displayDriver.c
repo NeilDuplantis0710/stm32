@@ -1,13 +1,10 @@
-/* 
- * Author: J. Bajic
- */
-//------------------------------------------------------------------------------------------
-// INCLUDE
-//------------------------------------------------------------------------------------------
+
+
+
 #include "displayDriver.h"
-//------------------------------------------------------------------------------------------
-// GLOBAL VARIABLES
-//------------------------------------------------------------------------------------------
+
+
+
 color_t FRAME_BUFF[NUM_OF_PANELS*NUM_PIXELS_PER_PANEL/PPB]={0};
 uint8_t BITS_PER_CHANNEL=BPC;
 uint16_t BRIGHTNESS=20;
@@ -19,10 +16,10 @@ uint8_t positionY=0;
 FATFS myFAT={0};
 #endif
 
-//------------------------------------------------------------------------------------------
-// DISPLAY CONTROL FUNCTIONS
-// clock, latch, selectRow, setTopColor, setBottomColor
-//------------------------------------------------------------------------------------------
+
+
+
+
 static void clock(void)
 {
    CLK_HIGH;
@@ -79,10 +76,10 @@ static void setColor(uint32_t px, uint8_t i)
 #endif   
 }
 
-//------------------------------------------------------------------------------------------
-// DISPLAY REFRESH FUNCTIONS
-// refreshDisplay, displaySetBrightness
-//------------------------------------------------------------------------------------------
+
+
+
+
 void refreshDisplay(void) 
 {
 
@@ -120,7 +117,7 @@ void refreshDisplay(void)
             latch();
 
             OE_LOW;
-                delay_nops(BRIGHTNESS<<cBit); // BCM Modulation
+                delay_nops(BRIGHTNESS<<cBit); 
             OE_HIGH;
                 delay_nops(1);
 
@@ -133,10 +130,10 @@ void displaySetBrightness(uint8_t level)
     BRIGHTNESS=level;
 }
 
-//------------------------------------------------------------------------------------------
-// DISPLAY INIT FUNCTIONS
-// displayInit
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displayInit(void)
 {
 #ifdef enablePORTclocks
@@ -180,10 +177,10 @@ void displayInit(void)
     displayClear();  
     displaySetFont(DEFAULT_SMALL);
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY FILL FUNCTIONS
-// displayFillArea, displayInvertArea, displayFill, displayFillNoise, displayInvert, displayClear 
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displayFillArea(uint16_t x1,uint16_t y1, uint16_t x2, uint16_t y2, color_t color)
 {
     uint16_t x, y;
@@ -261,10 +258,10 @@ void displayClear(void)
 {
     displayFill(COLOR(0));
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY GAMMA FUNCTIONS
-// gammaCorrected, displayGammaCorrectArea, displayGammaCorrect
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displayGammaCorrectArea(uint16_t x1,uint16_t y1, uint16_t x2, uint16_t y2)
 {
     uint16_t x, y;
@@ -290,10 +287,10 @@ void displayGammaCorrect(void)
     
     for(i=0;i<NUM_OF_PANELS*NUM_PIXELS_PER_PANEL;i++) setFRAMEpx(i,gammaCorrected(getFRAMEpx(i)));
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY SCROLL&MIRROR FUNCTIONS
-// displayScrollLeftRight, displayScrollUpDown, displayScroll, displayMirror
-//------------------------------------------------------------------------------------------
+
+
+
+
 static void displayScrollLeftRight(uint8_t dir)
 {
 
@@ -376,7 +373,7 @@ void displayMirror(unsigned char axis)
     
     last_line=(DISPLAY_HEIGHT-1)*DISPLAY_WIDTH;
     last_column=DISPLAY_WIDTH-1;
-    if(axis&0x02) //mirror Y
+    if(axis&0x02) 
     {
         for(x=0;x<DISPLAY_WIDTH;x++)
         {
@@ -390,7 +387,7 @@ void displayMirror(unsigned char axis)
             }
         }
     }
-    if(axis&0x01) //mirror X
+    if(axis&0x01) 
     {
         line=0;
         for(y=0;y<DISPLAY_HEIGHT;y++) 
@@ -406,16 +403,16 @@ void displayMirror(unsigned char axis)
         }  
     }
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY PRINT FUNCTIONS
-// displayGoTo, displaySetFont, displayNewLine, displayPutChar, displayPrint
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displayGoTo(uint16_t x, uint16_t y)
 {
     x=x%DISPLAY_WIDTH;
     y=y%DISPLAY_HEIGHT;
     positionX=x;
-    positionY=y;https://github.com/OptoLAB/LED-Matrix-Display-Driver-STM32.git
+    positionY=y;https:
 }
 void displaySetFont(font_t font)
 {
@@ -440,7 +437,7 @@ void displayPutChar(char c, color_t color)
     
     if(c<=SELECTED_FONT.last_char)
     {
-        j=SELECTED_FONT.height/8;  // bytes per char
+        j=SELECTED_FONT.height/8;  
         if(SELECTED_FONT.height%8!=0)j++;
         char_offset=(c-SELECTED_FONT.first_char)*(j*SELECTED_FONT.width+1);
         
@@ -451,7 +448,7 @@ void displayPutChar(char c, color_t color)
             data=0;
             for(i=0;i<j;i++)data|=(SELECTED_FONT.chars[char_offset+j*(x-1)+i+1]&0xFF)<<(i*8); 
 
-            if(x!=1||data!=0) // skip if starts with blank line
+            if(x!=1||data!=0) 
             {
                 for(y=0; y<(SELECTED_FONT.height+1); y++)
                 {
@@ -462,7 +459,7 @@ void displayPutChar(char c, color_t color)
                 positionY=positionY-(SELECTED_FONT.height+1);
             }
         }
-        positionX++; // blank line at the end of char
+        positionX++; 
     }
 }
 
@@ -474,10 +471,10 @@ void displayPrint(char *text, color_t color)
 		text++;
 	}
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY DRAW FUNCTIONS
-// displaySetPixel, displayDrawRectangle, displayDrawCircle
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displaySetPixel(uint16_t x, uint16_t y, color_t color)
 {
 
@@ -561,10 +558,10 @@ void displayDrawCircle(uint16_t radius, color_t line_color, color_t fill_color)
 
 	}  
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY IMAGE FUNCTIONS
-// displayLoadImage, displayLoadImageSD
-//------------------------------------------------------------------------------------------
+
+
+
+
 void displayLoadImage(const image_t img, uint8_t gamma_corrected)
 {
     uint16_t x, y, endX, endY;
@@ -589,17 +586,17 @@ void displayLoadImage(const image_t img, uint8_t gamma_corrected)
         for(x=positionX;x<endX;x++)
         {
             color=0;
-            //get pixel
+            
             x_offset=(x-positionX)*bytes;
             for(i=0;i<bytes;i++)
                 color|=img.pixels[(x_offset>>pixels)+y_offset+i]<<(i<<3); 
-            if(pixels)color=(color>>((~x_offset&pixels)<<2))&0x0F; //get only nibble 
-            //convert to default color format if needed
+            if(pixels)color=(color>>((~x_offset&pixels)<<2))&0x0F; 
+            
             if(img.bytes_per_px!=DEFAULT_FORMAT) color=convertRGB(img.bytes_per_px,DEFAULT_FORMAT,color);
             px=color2px(color);
-            //gamma correct or not
+            
             if(gamma_corrected)px=gammaCorrected(px);
-            //update frame buffer
+            
             setFRAMEpx(x+line,px);
         }
         line+=DISPLAY_WIDTH;
@@ -608,7 +605,7 @@ void displayLoadImage(const image_t img, uint8_t gamma_corrected)
 }
 
 #if (USE_SD_CARD)
-//------------------------------------------------------------------------------------------
+
 uint8_t mountSD(void)
 {
    FRESULT res;
@@ -636,40 +633,40 @@ void displayLoadImageSD(TCHAR *file_path, uint8_t gamma_corrected)
     uint8_t img_line[DISPLAY_WIDTH*4]={0};
     uint8_t color_palette[1024];
     color_t px;
-    //open
+    
     f_open(&myFile, file_path, FA_READ);
 
-    //offset
+    
     f_lseek(&myFile, BMP_DIB); 
     f_read(&myFile, &data, 4, &byteCount);
     bmp_offset=((data[3]<<24)|(data[2]<<16) |(data[1]<<8)|(data[0]))+BMP_DIB;
 
-    //get image width
+    
     f_lseek(&myFile, BMP_WIDTH);
     f_read(&myFile, &data, 4, &byteCount);
     img_width=(data[3]<<24)|(data[2]<<16)|(data[1]<<8)|(data[0]);
 
-    //get image height
+    
     f_lseek(&myFile, BMP_HEIGHT);
     f_read(&myFile, &data, 4, &byteCount);
     img_height=(data[3]<<24)|(data[2]<<16)|(data[1]<<8)|(data[0]);
 
-    //get image Bits Per Pixel
+    
     f_lseek(&myFile, BMP_BPP);
     f_read(&myFile, &data, 4, &byteCount);
     BMP_bpp=(data[1]<<8)|(data[0]);
  
-    //get num of colors in palette for low bpp
+    
     if(BMP_bpp<=8)
     {
         f_lseek(&myFile, BMP_COLORS);
         f_read(&myFile, &data, 4, &byteCount);
         n_colors=(data[3]<<24)|(data[2]<<16)|(data[1]<<8)|(data[0]);
     }    
-    //go to image data
+    
     f_lseek(&myFile, bmp_offset); 
     
-    //read color pallete for low bpp
+    
     if(BMP_bpp<=8)
     {
         if(n_colors==0)n_colors=(1<<BMP_bpp);
@@ -677,12 +674,12 @@ void displayLoadImageSD(TCHAR *file_path, uint8_t gamma_corrected)
         bmp_offset+=4*n_colors;
     }
     
-    //Prepare
+    
     format=BMP_bpp>>3;
     bytes=format;
     if(format>3)format=3;
     pixels=0;
-    if(!bytes) // 2 pixels per 1 byte 
+    if(!bytes) 
     { 
       bytes=1;
       pixels=1;  
@@ -709,28 +706,28 @@ void displayLoadImageSD(TCHAR *file_path, uint8_t gamma_corrected)
         for(x=positionX;x<endX;x++)
         {
             color=0;
-            //get pixel color
+            
             x_offset=(x-positionX)*bytes;
             for(i=0;i<bytes;i++) color|=img_line[(x_offset>>pixels)+i]<<(i<<3);
-            if(pixels)color=(color>>((~x_offset&pixels)<<2))&0x0F; //get only nibble 
-            //for low bpp get color from color table
+            if(pixels)color=(color>>((~x_offset&pixels)<<2))&0x0F; 
+            
             if(BMP_bpp<=8)
             {   
                 color=(color_palette[4*color]|(color_palette[4*color+1]<<8)|(color_palette[4*color+2]<<16));
                 format=3;
             }
-            //convert pixel to default color format if needed
+            
             if(format!=DEFAULT_FORMAT) color=convertRGB(format,DEFAULT_FORMAT,color);
             px=color2px(color);
-            //gamma correct if needed 
+            
             if(gamma_corrected)px=gammaCorrected(px);
-            //update frame buffer
+            
             setFRAMEpx(x+last_line-line,px);
         }
         line+=DISPLAY_WIDTH;
     }
 
-    //close
+    
     f_close(&myFile);
     
 }
@@ -754,13 +751,13 @@ void displayPlayImagesSD(TCHAR * file_path, uint16_t time, uint8_t gamma_correct
     }
 	f_closedir(&dir);  
 }
-//------------------------------------------------------------------------------------------
+
 #endif
 
-//------------------------------------------------------------------------------------------
-// DISPLAY COLOR FUNCTIONS
-// RGB, HSV
-//------------------------------------------------------------------------------------------
+
+
+
+
 uint32_t RGB(uint8_t r, uint8_t g, uint8_t b)
 {	
 	return ((r<<16)|(g<<8)|b);
@@ -840,7 +837,7 @@ uint32_t convertRGB(const unsigned char src, const unsigned char dst, uint32_t c
 {
     uint8_t r,g,b;
     
-    if(src==0)//RGB111
+    if(src==0)
     {
         r=(color>>2)&0x01;
         g=(color>>1)&0x01;
@@ -850,7 +847,7 @@ uint32_t convertRGB(const unsigned char src, const unsigned char dst, uint32_t c
         else if(dst==3) return ((r<<23)|(g<<15)|(b<<7));
         else            return color;
     }
-    else if(src==1)//RGB332
+    else if(src==1)
     {
         r=(color>>5)&0x07;
         g=(color>>2)&0x07;
@@ -861,7 +858,7 @@ uint32_t convertRGB(const unsigned char src, const unsigned char dst, uint32_t c
         else            return color;
 
     }
-    else if(src==2)//RGB565
+    else if(src==2)
     {
         r=(color>>11)&0x1F;
         g=(color>>5)&0x3F;
@@ -871,7 +868,7 @@ uint32_t convertRGB(const unsigned char src, const unsigned char dst, uint32_t c
         else if(dst==3) return ((r<<19)|(g<<10)|(b<<3));
         else            return color;  
     }
-    else if(src==3)//RGB888
+    else if(src==3)
     {
         r=(color>>16)&0xFF;
         g=(color>>8)&0xFF;
@@ -893,10 +890,10 @@ color_t gammaCorrected(color_t color)
     
 	return color2px(mixCh(r,g,b));
 }
-//------------------------------------------------------------------------------------------
-// DISPLAY DELAY FUNCTIONS
-// display_nops, simpleDelay, refreshDelay, displayDelay
-//------------------------------------------------------------------------------------------
+
+
+
+
 void delay_nops(uint32_t nops)
 {
     while(nops--) NOP();
@@ -920,6 +917,6 @@ void displayDelay(uint16_t time)
 {
     DELAY(time);
 }
-//------------------------------------------------------------------------------------------
-// END OF DISPLAY FUNCTIONS
-//------------------------------------------------------------------------------------------
+
+
+

@@ -1,17 +1,15 @@
-/* 
- * Author: J. Bajic
- */
+
 
 #ifndef DISPLAYTYPEDEFS_H
 #define	DISPLAYTYPEDEFS_H
 
-//-------------------------------------------------------------------
-//DEFINE TYPES
-//-------------------------------------------------------------------
-//8, 16 & 32 bits data
-//-------------------------------------------------------------------
+
+
+
+
+
 #ifndef uint8_t
-    typedef unsigned char type_uint8_t;      //XC32 compiler
+    typedef unsigned char type_uint8_t;      
     #define uint8_t type_uint8_t
 #endif
 #ifndef uint16_t
@@ -23,8 +21,8 @@
     #define uint32_t type_uint32_t
 #endif
 
-// font structure
-//-------------------------------------------------------------------
+
+
 #ifndef font_t  
     typedef struct{
         unsigned char width;
@@ -36,8 +34,8 @@
     #define font_t type_font_t
 #endif
 
-// color formats/types
-//-------------------------------------------------------------------
+
+
 #ifndef color111_t 
     typedef union{
         struct {
@@ -100,13 +98,13 @@
         #define color_t color565_t
     #elif defined(RGB888)
         #define color_t color888_t
-    #else   // default
+    #else   
         #define color_t color565_t 
     #endif
 #endif
 
-// image structure
-//-------------------------------------------------------------------
+
+
 #ifndef image_t
     typedef struct{
         unsigned char width;
@@ -118,5 +116,5 @@
     #define image_t type_image_t
 #endif    
     
-#endif	/* DISPLAYTYPEDEFS_H */
+#endif	
 

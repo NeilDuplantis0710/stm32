@@ -1,14 +1,12 @@
-/* 
- * Author: J. Bajic
- */
+
 
 #ifndef GAMMA_H
 #define	GAMMA_H
 
-//#include "../displayConfig.h"
+
 
 #if !defined(RGB111) && !defined(RGB332) && !defined(RGB565) && !defined(RGB888)
-    #define RGB565 //default color format
+    #define RGB565 
 #endif
 
 #ifdef RGB111
@@ -20,7 +18,7 @@ static const uint8_t gamma_curve[2]=
 #endif
 
 #ifdef RGB332
-static const uint8_t gamma_curve[8]=// gamma=1.8
+static const uint8_t gamma_curve[8]=
 {
     0	,
     0	,
@@ -32,78 +30,9 @@ static const uint8_t gamma_curve[8]=// gamma=1.8
     7	    
 };
 #endif
-/*
-#ifdef RGB565 // 6 BPP
-static const uint8_t gamma_curve[64]=// gamma=1.8
-{  
-0	,
-0	,
-0	,
-0	,
-0	,
-0	,
-0	,
-1	,
-1	,
-1	,
-1	,
-1	,
-2	,
-2	,
-2	,
-3	,
-3	,
-4	,
-4	,
-5	,
-5	,
-6	,
-6	,
-7	,
-8	,
-8	,
-9	,
-10	,
-11	,
-11	,
-12	,
-13	,
-14	,
-15	,
-16	,
-17	,
-18	,
-20	,
-21	,
-22	,
-23	,
-24	,
-26	,
-27	,
-29	,
-30	,
-32	,
-33	,
-35	,
-36	,
-38	,
-40	,
-41	,
-43	,
-45	,
-47	,
-49	,
-51	,
-53	,
-55	,
-57	,
-59	,
-61	,
-63	
-};
-#endif*/
-#ifdef RGB565 // 5 BPC
-static const uint8_t gamma_curve[64]=// gamma=2.2 
+
+#ifdef RGB565 
+static const uint8_t gamma_curve[64]=
 {  
 0	,
 0	,
@@ -140,7 +69,7 @@ static const uint8_t gamma_curve[64]=// gamma=2.2
 };
 #endif
 #ifdef RGB888
-static const uint8_t gamma_curve[256]=// gamma=2.2
+static const uint8_t gamma_curve[256]=
 {       
     0	,
     0	,
@@ -401,5 +330,5 @@ static const uint8_t gamma_curve[256]=// gamma=2.2
 };
 #endif
 
-#endif	/* GAMMA_H */
+#endif	
 
